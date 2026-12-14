@@ -17,3 +17,28 @@ jobs:
           node-version: 22
       - name: run the tests
         run: node --test
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: get the code
+        uses: actions/checkout@v6
+      - name: keep only website
+        run: | 
+          mkdir public
+          cp index.html excuse.js public/
+      - name: upload the website
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+      - name: deploy the website
+        id: deployment
+        uses: actions/deploy-pages@v5
