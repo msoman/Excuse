@@ -5,10 +5,14 @@ const excuses = [
 ];
 
 function getExcuse(index) {
-    return excuses[index + 1] || "No excuse found!";
+    return excuses[index] || "No excuse found!";
 }
 
 function generateExcuse() {
     const excuseIndex = Math.floor(Math.random() * excuses.length);
     document.getElementById("excuse").textContent = getExcuse(excuseIndex);
+}
+
+if (typeof module !== 'undefined') {
+    module.exports = { getExcuse };
 }
