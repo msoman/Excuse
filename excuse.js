@@ -10,7 +10,7 @@ function getExcuse(index) {
     return excuses[index] || "No excuse found!";
 }
 
-function generateExcuse() {
+function showExcuse() {
     const excuseIndex = Math.floor(Math.random() * excuses.length);
     document.getElementById("excuse").textContent = getExcuse(excuseIndex);
 }
