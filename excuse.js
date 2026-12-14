@@ -2,7 +2,7 @@ const excuses = [
     "My cat ate my internet.",
     "My keyboard is on strike.",
     "I was debugging my coffee.",
-    "My CI/CD pipline ate my homework",
+    "My CI/CD pipline ate my homework"
     "Forgot to take the trash out."
 ];
 
